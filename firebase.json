@@ -1,8 +1,1 @@
-{
-  "firestore": {
-    "database": "(default)",
-    "location": "nam5",
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  }
-}
+{"firestore":{"database":"(default)","location":"nam5","rules":"firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"dinner-vibe-app","appId":"1:2973164228:android:babad8b556f77ab8cb1f91","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"dinner-vibe-app","configurations":{"android":"1:2973164228:android:babad8b556f77ab8cb1f91","web":"1:2973164228:web:94973953618f3741cb1f91"}}}}}}

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'search_results_screen.dart';
 
@@ -17,22 +16,40 @@ class _SearchScreenState extends State<SearchScreen> {
 
   final List<String> _tasteTags = ['매콤', '달콤', '짭짤', '새콤', '고소', '느끼', '담백'];
   final List<String> _textureTags = ['부드러움', '바삭함', '쫄깃함', '아삭함', '촉촉함'];
-  final List<String> _carbTags = ['밥', '면', '빵', '떡'];
+  final List<String> _carbTags = ['밥', '면', '빵'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: TextField(
-          controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Search...',
-            border: InputBorder.none,
-          ),
+        title: Row(
+          children: [
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 9.0,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.grey[200],
+                  borderRadius: BorderRadius.circular(30.0),
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      '오늘은 어떤게 땡기나요?',
+                      style: TextStyle(color: Colors.grey[600], fontSize: 15),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
         actions: [
           IconButton(
@@ -70,7 +87,10 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildTagSection(
-      String title, List<String> tags, Set<String> selectedTags) {
+    String title,
+    List<String> tags,
+    Set<String> selectedTags,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,10 +115,18 @@ class _SearchScreenState extends State<SearchScreen> {
                   }
                 });
               },
+              showCheckmark: false,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20.0),
+                side: BorderSide(
+                  color: isSelected ? Colors.transparent : Colors.black12,
+                  width: 2,
+                ),
               ),
-              selectedColor: Colors.orangeAccent,
+              selectedColor: Colors.brown[200]!,
+              labelStyle: TextStyle(
+                color: isSelected ? Colors.white : Colors.black54,
+              ),
             );
           }).toList(),
         ),

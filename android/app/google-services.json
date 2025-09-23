@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "2973164228",
+    "project_id": "dinner-vibe-app",
+    "storage_bucket": "dinner-vibe-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2973164228:android:babad8b556f77ab8cb1f91",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8zekGg5wAa6jdBo4HogExSEct6e76d_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

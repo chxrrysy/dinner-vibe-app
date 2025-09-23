@@ -1,4 +1,3 @@
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,13 +6,12 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'presentation/screens/home_screen.dart';
 
-void main() async { // Make main async
+void main() async {
+  // Make main async
   // Ensure Flutter binding is initialized
   WidgetsFlutterBinding.ensureInitialized();
   // Initialize Firebase
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(
     ChangeNotifierProvider(
@@ -27,11 +25,6 @@ class ThemeProvider with ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
 
   ThemeMode get themeMode => _themeMode;
-
-  void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    notifyListeners();
-  }
 }
 
 class MyApp extends StatelessWidget {
@@ -42,21 +35,14 @@ class MyApp extends StatelessWidget {
     return Consumer<ThemeProvider>(
       builder: (context, themeProvider, child) {
         return MaterialApp(
-          title: 'Dinner Menu',
+          title: '저녁 뭐먹지',
           theme: ThemeData(
+            fontFamily: "NotoSansKR",
+            scaffoldBackgroundColor: Colors.white,
             useMaterial3: true,
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
-            textTheme: GoogleFonts.latoTextTheme(),
-          ),
-          darkTheme: ThemeData(
-            useMaterial3: true,
-            brightness: Brightness.dark,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: Colors.orange,
-              brightness: Brightness.dark,
-            ),
-            textTheme: GoogleFonts.latoTextTheme(
-              ThemeData.dark().textTheme,
+            colorScheme: ColorScheme.light(
+              primary: Colors.brown[200]!,
+              secondary: Colors.white,
             ),
           ),
           themeMode: themeProvider.themeMode,
